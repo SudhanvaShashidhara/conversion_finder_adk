@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conversion Finder</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- API Key Bar -->
+  <div class="api-key-bar">
+    <label for="api-key-input">API Key:</label>
+    <input type="password" id="api-key-input" placeholder="Enter your API key" />
+    <button id="save-key-btn" onclick="saveApiKey()">Save</button>
+    <span id="key-status"></span>
+  </div>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <h1>Conversion Finder</h1>
+      <p class="subtitle">Analyze any website to identify Google Ads conversion events</p>
+    </header>
+
+    <!-- Search Section -->
+    <div class="search-section">
+      <form id="analyze-form" onsubmit="handleSubmit(event)">
+        <div class="input-group">
+          <input type="url" id="url-input" placeholder="https://example.com" required />
+          <button type="submit" id="submit-btn">Analyze</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Status Area -->
+    <div id="status-area" class="status-area hidden">
+      <div class="spinner"></div>
+      <p id="status-text">Starting analysis...</p>
+    </div>
+
+    <!-- Error Area -->
+    <div id="error-area" class="error-area hidden">
+      <p id="error-text"></p>
+    </div>
+
+    <!-- Results Panel -->
+    <div id="results-panel" class="results-panel hidden">
+      <!-- Classification -->
+      <div class="card">
+        <h2>Website Classification</h2>
+        <div class="classification-row">
+          <span id="archetype-badge" class="archetype-badge"></span>
+          <p id="archetype-reasoning"></p>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div class="card">
+        <h2>Executive Summary</h2>
+        <p id="summary-text"></p>
+      </div>
+
+      <!-- Crawl Stats -->
+      <div class="card stats-row">
+        <div class="stat">
+          <span class="stat-value" id="stat-pages">0</span>
+          <span class="stat-label">Pages Crawled</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="stat-duration">0s</span>
+          <span class="stat-label">Duration</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="stat-events">0</span>
+          <span class="stat-label">Conversions Found</span>
+        </div>
+      </div>
+
+      <!-- Conversion Events Table -->
+      <div class="card">
+        <h2>Conversion Events</h2>
+        <table class="events-table" id="events-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Event Name</th>
+              <th>Google Ads Category</th>
+              <th>Trigger</th>
+              <th>Confidence</th>
+            </tr>
+          </thead>
+          <tbody id="events-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Recommendations -->
+      <div class="card">
+        <h2>Recommendations</h2>
+        <ol id="recommendations-list"></ol>
+      </div>
+
+      <!-- Download -->
+      <div class="card">
+        <h2>Download Report</h2>
+        <button class="download-btn" onclick="downloadMarkdown()">Download Markdown Report</button>
+      </div>
+    </div>
+
+    <!-- Recent Jobs -->
+    <div class="card" id="recent-section">
+      <h2>Recent Analyses</h2>
+      <div id="recent-jobs"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
